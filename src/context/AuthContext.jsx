@@ -6,7 +6,7 @@ const USERS_KEY = 'signal_auth_users'
 const SESSION_KEY = 'signal_auth_session'
 
 const DEMO_USER = {
-  name: 'Swayam Patil',
+  name: 'Swayam dumbre',
   email: 'demo@signal.io',
   password: 'demo1234',
   role: 'Infrastructure Analyst',
