@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-base-950 text-ink-100 font-body;
+    background-image:
+      radial-gradient(1200px 600px at 100% -10%, rgba(45,217,196,0.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(141,127,255,0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-signal-teal/30 text-white;
+  }
+  *:focus-visible {
+    outline: 2px solid #2DD9C4;
+    outline-offset: 2px;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #232C42; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2D3854; }
+}
+
+@layer components {
+  .panel {
+    @apply bg-base-900/60 border border-base-border rounded-2xl shadow-panel backdrop-blur-xl relative;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0) 40%);
+  }
+  .panel-hover {
+    @apply transition-all duration-300 ease-out hover:border-signal-teal/30 hover:shadow-glow hover:-translate-y-[2px];
+  }
+  .label-eyebrow {
+    @apply text-[11px] font-mono uppercase tracking-[0.14em] text-ink-500;
+  }
+  .btn-primary {
+    @apply bg-signal-teal text-base-950 font-semibold rounded-xl px-4 py-2 text-sm transition-all duration-200 hover:brightness-110 hover:shadow-glow active:scale-[0.97];
+  }
+  .btn-ghost {
+    @apply bg-base-800 border border-base-border text-ink-300 rounded-xl px-4 py-2 text-sm transition-all duration-200 hover:text-ink-100 hover:border-ink-700 hover:-translate-y-px active:scale-[0.97];
+  }
+  .chip {
+    @apply text-[11px] font-mono px-2 py-0.5 rounded-full border transition-colors duration-200;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-base-800/80;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.02) 0%,
+      rgba(255,255,255,0.07) 20%,
+      rgba(255,255,255,0.02) 40%,
+      rgba(255,255,255,0.02) 100%
+    );
+    background-size: 800px 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  .icon-tile {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .panel-hover:hover .icon-tile {
+    @apply scale-110;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
